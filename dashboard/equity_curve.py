@@ -187,6 +187,25 @@ SNAPSHOTS = [
             "HCA": 13,
         },
     },
+    {
+        "date": "2026-11-16",
+        "cash": 3.25,
+        # Avg PX (cost basis) for reference — not used by the equity-curve math:
+        # MU 498.43, HON 221.82, V 319.42, UNP 291.96, INTU 345.42,
+        # MSFT 492.03, COF 194.61, NVDA 180.30, CEG 265.83, ACN 251.71
+        "holdings": {
+            "MU": 7,
+            "HON": 23,
+            "V": 12,
+            "UNP": 17,
+            "INTU": 15,
+            "MSFT": 10,
+            "COF": 27,
+            "NVDA": 33,
+            "CEG": 19,
+            "ACN": 21,
+        },
+    },
 ]
 
 # Total capital injections (for accurate return calculation)
