@@ -11,97 +11,97 @@
   "num_months": 176,
   "monthly_t_stat_vs_spy": 2.07,
   "monthly_p_value_one_sided_vs_spy": 0.02,
-  "last_rebalance_date": "2026-11-12",
+  "last_rebalance_date": "2026-12-16",
   "current_holdings": [
     {
       "ticker": "NVDA",
       "sector": "Technology",
       "weight": 0.1,
-      "alpha_score": 1.796,
-      "value_score": 0.095,
-      "quality_score": 1.282,
-      "momentum_score": 4.012
+      "alpha_score": 1.724,
+      "value_score": 0.156,
+      "quality_score": 1.496,
+      "momentum_score": 3.52
     },
     {
-      "ticker": "ACN",
-      "sector": "Technology",
+      "ticker": "APP",
+      "sector": "Communication Services",
       "weight": 0.1,
-      "alpha_score": 0.761,
-      "value_score": 0.932,
-      "quality_score": -0.306,
-      "momentum_score": 1.659
-    },
-    {
-      "ticker": "CEG",
-      "sector": "Utilities",
-      "weight": 0.1,
-      "alpha_score": 0.704,
-      "value_score": 1.0,
-      "quality_score": 1.0,
-      "momentum_score": 0.111
-    },
-    {
-      "ticker": "COF",
-      "sector": "Financial Services",
-      "weight": 0.1,
-      "alpha_score": 0.61,
-      "value_score": 1.024,
-      "quality_score": 1.111,
-      "momentum_score": -0.304
-    },
-    {
-      "ticker": "HON",
-      "sector": "Industrials",
-      "weight": 0.1,
-      "alpha_score": 0.609,
-      "value_score": 1.202,
-      "quality_score": 0.839,
-      "momentum_score": -0.214
+      "alpha_score": 0.841,
+      "value_score": -1.217,
+      "quality_score": 2.288,
+      "momentum_score": 1.452
     },
     {
       "ticker": "MU",
       "sector": "Technology",
       "weight": 0.1,
-      "alpha_score": 0.568,
-      "value_score": 0.558,
-      "quality_score": 1.624,
-      "momentum_score": -0.479
+      "alpha_score": 0.646,
+      "value_score": 0.401,
+      "quality_score": 1.547,
+      "momentum_score": -0.009
+    },
+    {
+      "ticker": "HON",
+      "sector": "Industrials",
+      "weight": 0.1,
+      "alpha_score": 0.629,
+      "value_score": 1.184,
+      "quality_score": 0.839,
+      "momentum_score": -0.136
     },
     {
       "ticker": "V",
       "sector": "Financial Services",
       "weight": 0.1,
-      "alpha_score": 0.546,
+      "alpha_score": 0.615,
       "value_score": 0.491,
       "quality_score": 0.736,
-      "momentum_score": 0.412
+      "momentum_score": 0.619
     },
     {
-      "ticker": "MSFT",
-      "sector": "Technology",
+      "ticker": "CEG",
+      "sector": "Utilities",
       "weight": 0.1,
-      "alpha_score": 0.503,
-      "value_score": 0.392,
-      "quality_score": 0.265,
-      "momentum_score": 0.851
+      "alpha_score": 0.603,
+      "value_score": 1.0,
+      "quality_score": 1.0,
+      "momentum_score": -0.191
     },
     {
-      "ticker": "INTU",
-      "sector": "Technology",
+      "ticker": "COF",
+      "sector": "Financial Services",
       "weight": 0.1,
-      "alpha_score": 0.501,
-      "value_score": 0.865,
-      "quality_score": 0.201,
-      "momentum_score": 0.436
+      "alpha_score": 0.502,
+      "value_score": 1.057,
+      "quality_score": 1.111,
+      "momentum_score": -0.663
     },
     {
       "ticker": "UNP",
       "sector": "Industrials",
       "weight": 0.1,
-      "alpha_score": 0.419,
-      "value_score": 0.21,
+      "alpha_score": 0.417,
+      "value_score": 0.248,
       "quality_score": 1.086,
-      "momentum_score": -0.041
+      "momentum_score": -0.083
+    },
+    {
+      "ticker": "ACN",
+      "sector": "Technology",
+      "weight": 0.1,
+      "alpha_score": 0.394,
+      "value_score": 0.801,
+      "quality_score": -0.299,
+      "momentum_score": 0.68
+    },
+    {
+      "ticker": "LLY",
+      "sector": "Healthcare",
+      "weight": 0.1,
+      "alpha_score": 0.382,
+      "value_score": -0.651,
+      "quality_score": 1.414,
+      "momentum_score": 0.381
     }
   ],
   "monthly_picks": {
@@ -269,42 +269,57 @@
         "INTU",
         "UNP"
       ]
+    },
+    "2026-12": {
+      "date": "2026-12-16",
+      "tickers": [
+        "NVDA",
+        "APP",
+        "MU",
+        "HON",
+        "V",
+        "CEG",
+        "COF",
+        "UNP",
+        "ACN",
+        "LLY"
+      ]
     }
   },
   "cluster_buys": [
     {
-      "ticker": "RAPP",
-      "company": "Rapport Therapeutics, Inc.",
-      "industry": "Pharmaceutical Preparations",
+      "ticker": "WWB",
+      "company": "Windward Bio Group AG",
+      "industry": "Biological Products, (No Diagnostic Substances)",
       "insider_count": 3,
-      "trade_date": "2026-10-22",
-      "filing_date": "2026-10-30 19:32:45",
-      "price": 21.27,
-      "qty": 1014605,
-      "value": 21582249
+      "trade_date": "2026-11-16",
+      "filing_date": "2026-11-18 17:12:22",
+      "price": 17.0,
+      "qty": 4102942,
+      "value": 69750014
     },
     {
-      "ticker": "TTMI",
-      "company": "Ttm Technologies Inc",
-      "industry": "Printed Circuit Boards",
+      "ticker": "PAM",
+      "company": "Pampa Energy Inc.",
+      "industry": "Electric Services",
       "insider_count": 3,
-      "trade_date": "2026-11-05",
-      "filing_date": "2026-11-09 10:52:23",
-      "price": 76.13,
-      "qty": 30000,
-      "value": 2283952
+      "trade_date": "2026-11-18",
+      "filing_date": "2026-11-23 13:31:36",
+      "price": 62.49,
+      "qty": 292753,
+      "value": 18294951
     },
     {
-      "ticker": "UPBD",
-      "company": "Upbound Group, Inc.",
-      "industry": "Equipment Rental & Leasing",
-      "insider_count": 4,
-      "trade_date": "2026-11-05",
-      "filing_date": "2026-11-09 16:30:05",
-      "price": 23.09,
-      "qty": 58210,
-      "value": 1343995
+      "ticker": "TMS",
+      "company": "Teamshares Inc",
+      "industry": "Miscellaneous Retail",
+      "insider_count": 3,
+      "trade_date": "2026-11-27",
+      "filing_date": "2026-12-01 16:47:53",
+      "price": 4.32,
+      "qty": 330208,
+      "value": 1425991
     }
   ],
-  "cluster_buys_updated": "2026-11-13 14:20"
+  "cluster_buys_updated": "2026-12-17 14:14"
 }
