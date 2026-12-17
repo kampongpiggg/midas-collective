@@ -275,7 +275,7 @@ if equity_curve.get("dates") and len(equity_curve["dates"]) > 0:
     fig.update_layout(
         title=None,
         xaxis_title=None,
-        yaxis_title="Portfolio Value ($)",
+        yaxis_title="Growth of starting value ($)",
         hovermode="x unified",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         height=400,

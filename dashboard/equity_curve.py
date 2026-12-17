@@ -206,6 +206,13 @@ SNAPSHOTS = [
             "ACN": 21,
         },
     },
+    {
+        # All positions liquidated ($46,180 cash), box spread repaid ($10,000),
+        # one of six members paid out ($6,030). New positions not yet filled.
+        "date": "2026-12-17",
+        "cash": 30150.00,
+        "holdings": {},
+    },
 ]
 
 # Total capital injections (for accurate return calculation)
@@ -216,7 +223,31 @@ CAPITAL_INJECTIONS = [
 # Outstanding liabilities, subtracted from gross portfolio value to give NLV
 LIABILITIES = [
     {"date": "2026-05-11", "amount": 9750},  # Box spread loan
+    # Repaid at expiry. $10,000 was paid; the $250 over the amount borrowed is
+    # interest and shows up as a cost through the lower cash balance.
+    {"date": "2026-12-17", "amount": -9750},
 ]
+
+# Money members take out of (negative: put into) the fund. Excluded from returns.
+WITHDRAWALS = [
+    {"date": "2026-12-17", "amount": 6030.00},  # Sixth member's one-sixth share
+]
+
+
+def time_weighted_values(dates: list, nlv: list, withdrawals: list) -> list:
+    """
+    Value of the starting capital grown at the fund's daily returns.
+
+    A withdrawal is added back on the day it leaves, so it is not read as a loss.
+    Matches `nlv` exactly until the first withdrawal.
+    """
+    values = list(nlv[:1])
+    for i in range(1, len(nlv)):
+        flow = sum(w["amount"] for w in withdrawals
+                   if dates[i - 1] < w["date"] <= dates[i])
+        growth = (nlv[i] + flow) / nlv[i - 1] if nlv[i - 1] else 1.0
+        values.append(values[-1] * growth)
+    return values
 
 
 def fetch_daily_prices(ticker: str, start_date: str, end_date: str) -> dict:
@@ -411,7 +442,9 @@ def generate_equity_curve() -> dict:
 
     Returns dict with:
         - dates: list of date strings
-        - portfolio_values: list of daily portfolio values
+        - portfolio_values: starting value grown at time-weighted returns
+          (unaffected by member withdrawals)
+        - final_value: actual net value of the fund today
         - spy_values: list of SPY values (normalized to same starting value)
         - returns: cumulative return percentage (adjusted for capital injections)
         - spy_returns: SPY cumulative return percentage
@@ -480,7 +513,12 @@ def generate_equity_curve() -> dict:
             cumulative_liab += sorted_liabs[liab_idx]["amount"]
             liab_idx += 1
         nlv_values.append(round(portfolio_values[i] - cumulative_liab, 2))
-    portfolio_values = nlv_values
+    current_nlv = nlv_values[-1] if nlv_values else 0
+    # Everything below (returns, drawdown, Sharpe, tests) measures performance
+    portfolio_values = [
+        round(v, 2)
+        for v in time_weighted_values(all_dates, nlv_values, WITHDRAWALS)
+    ]
 
     # Calculate total capital injections
     total_injections = sum(inj["amount"] for inj in CAPITAL_INJECTIONS)
@@ -492,7 +530,7 @@ def generate_equity_curve() -> dict:
 
     spy_values = [round(spy_prices.get(date, 0) * spy_multiplier, 2) for date in all_dates]
 
-    # NLV already excludes outstanding loans, so return is the direct equity gain
+    # Loans are netted out and withdrawals added back, so this is pure performance
     final_portfolio = portfolio_values[-1] if portfolio_values else 0
     final_spy = spy_values[-1] if spy_values else 0
 
@@ -611,7 +649,7 @@ def generate_equity_curve() -> dict:
         "returns": round(portfolio_return, 2),
         "spy_returns": round(spy_return, 2),
         "initial_value": round(initial_portfolio_value, 2),
-        "final_value": round(final_portfolio, 2),
+        "final_value": round(current_nlv, 2),
         "capital_injections": total_injections,
         # Monitoring metrics
         "current_drawdown": current_drawdown,
