@@ -471,7 +471,7 @@
     37475.21,
     36995.47,
     36275.92,
-    36728.83
+    36430.0
   ],
   "spy_values": [
     37828.98,
@@ -710,12 +710,12 @@
     37470.37,
     37882.86
   ],
-  "returns": -2.91,
+  "returns": -3.7,
   "spy_returns": 0.14,
   "initial_value": 37828.98,
-  "final_value": 36728.83,
+  "final_value": 36430.0,
   "capital_injections": 9750,
-  "current_drawdown": -25.73,
+  "current_drawdown": -26.34,
   "rolling_sharpe": 0.26,
   "win_rate": 63.6,
   "win_count": 7,

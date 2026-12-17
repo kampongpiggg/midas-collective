@@ -207,7 +207,16 @@ SNAPSHOTS = [
         },
     },
     {
-        # All positions liquidated ($46,180 cash), box spread repaid ($10,000),
+        # All positions liquidated in the Dec 16 US session.
+        # Sale prices: NVDA 33@121.60, MSFT 10@422.60, HON 23@215.60,
+        # MU 7@786.00, COF 27@163.60, UNP 17@277.00, INTU 15@267.00,
+        # ACN 21@221.00, V 12@416.00, CEG 19@246.00 (proceeds $46,137.80)
+        "date": "2026-12-16",
+        "cash": 46180.00,
+        "holdings": {},
+    },
+    {
+        # After liquidation ($46,180 cash): box spread repaid ($10,000),
         # one of six members paid out ($6,030). New positions not yet filled.
         "date": "2026-12-17",
         "cash": 30150.00,
